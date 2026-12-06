@@ -431,3 +431,112 @@ body {
     font-size: 2rem;
   }
 }
+
+/* ============================================================
+   COLLAPSIBLE MAP LEGEND
+   ============================================================ */
+
+.map-legend {
+  min-width: 170px;
+  max-width: 285px;
+}
+
+/* Expand/collapse heading */
+
+.legend-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-height: 28px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+}
+
+.legend-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.legend-toggle::marker {
+  content: "";
+}
+
+.legend-toggle strong {
+  display: inline;
+  margin: 0;
+  font-size: 13px;
+  color: #163A5F;
+}
+
+.legend-toggle:focus-visible {
+  outline: 2px solid #267EAC;
+  outline-offset: 3px;
+}
+
+/* Chevron indicator */
+
+.legend-chevron {
+  display: inline-block;
+  flex-shrink: 0;
+
+  width: 8px;
+  height: 8px;
+
+  border-right: 2px solid #163A5F;
+  border-bottom: 2px solid #163A5F;
+
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.legend-details[open] .legend-chevron {
+  transform: rotate(225deg);
+}
+
+/* Legend contents */
+
+.map-legend .legend-content {
+  display: block;
+  margin-top: 10px;
+  max-height: 45vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.map-legend .legend-content > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+/* Mobile screen adjustments */
+
+@media (max-width: 700px) {
+
+  .map-legend {
+    min-width: 155px;
+    max-width: min(240px, 75vw);
+    padding: 9px 12px;
+  }
+
+  .legend-toggle {
+    min-height: 32px;
+  }
+
+  .map-legend .legend-content {
+    max-height: 35vh;
+    overflow-y: auto;
+  }
+
+  .legend-toggle strong {
+    font-size: 12px;
+  }
+
+  .map-legend .legend-content > div {
+    font-size: 11px;
+  }
+
+}
