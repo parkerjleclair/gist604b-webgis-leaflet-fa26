@@ -260,3 +260,71 @@ body {
   line-height: 1.4;
   color: #555;
 }
+
+/* Updated freshwater proximity symbology */
+
+.legend-swatch.all-waterbodies {
+  background: #5AA9D6;
+  border-color: #267EAC;
+}
+
+.legend-swatch.near-waterbodies {
+  background: #E8AD57;
+  border-color: #A46D1E;
+}
+
+.legend-line.all-waterways {
+  border-color: #388DB8;
+}
+
+.legend-line.near-waterways {
+  border-color: #E87722;
+}
+
+/* Improve map legend readability */
+
+.map-legend {
+  max-width: 285px;
+  padding: 12px 15px;
+}
+
+.map-legend div {
+  margin-bottom: 3px;
+}
+
+.map-legend small {
+  margin-top: 6px;
+}
+
+/* Popup formatting */
+
+.feature-popup {
+  min-width: 185px;
+  max-width: 260px;
+}
+
+.feature-popup > strong {
+  font-size: 14px;
+  color: #163A5F;
+}
+
+.feature-popup hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 7px 0;
+}
+
+.popup-note {
+  color: #555;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .map-legend {
+    max-width: 225px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+}
