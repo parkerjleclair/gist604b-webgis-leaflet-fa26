@@ -1,45 +1,61 @@
 # Adirondack Road–Freshwater Proximity Inventory
 
-**University of Arizona | GIST 604B – WebGIS with Leaflet | Fall 2026**
+**Student:** Parker LeClair  
+**Course:** GIST 604B – Open Source GIS  
+**Module:** 6 – WebGIS with Leaflet  
+**University of Arizona**  
+**Semester:** Fall 2026
 
-An interactive WebGIS presenting a preliminary spatial inventory of freshwater features located near roads within Adirondack Park, New York.
+## Project Description
 
-Built using **Leaflet, JavaScript, HTML, CSS, OpenStreetMap, PostgreSQL/PostGIS, and GeoJSON**.
+This project is an interactive WebGIS presenting a preliminary spatial inventory of freshwater features located near roads within Adirondack Park, New York. Built with Leaflet, JavaScript, and GeoJSON, the application visualizes mapped lakes, ponds, reservoirs, rivers, streams, roads, and road–waterway intersections.
 
-## Project Overview
+The project builds on spatial analyses conducted in PostgreSQL/PostGIS and identifies freshwater features within 100 meters of selected roads to support future investigation of potential road-salt impacts.
 
-Winter road maintenance can introduce chloride into freshwater ecosystems through road-salt runoff, drainage systems, and groundwater transport.
+**This is a preliminary geographic inventory, not a verified assessment of road-salt application, freshwater exposure, or environmental contamination.**
 
-This project examines the geographic proximity of mapped roads to lakes, ponds, reservoirs, rivers, and streams within Adirondack Park. It builds on spatial analyses conducted in PostgreSQL/PostGIS and presents the results through an interactive Leaflet web map.
+## Tools and Technologies
 
-The primary objective is to identify freshwater features in close proximity to roads that may warrant further investigation of potential road-salt impacts.
+- **Leaflet 1.9.4** – Interactive web mapping
+- **JavaScript** – GeoJSON loading, map interactions, layer controls, and feature popups
+- **HTML5 and CSS3** – Webpage structure, styling, and responsive layout
+- **GeoJSON** – Web-compatible vector geospatial data
+- **PostgreSQL and PostGIS** – Spatial data preparation, proximity analysis, and geometry processing
+- **OpenStreetMap / Geofabrik** – Roads, rivers, streams, and waterbody data
+- **Git and GitHub** – Version control and project documentation
+- **GitHub Pages** – Public website hosting
+- **Node.js and npm** – Local development server
 
-**This is a preliminary, unverified spatial inventory, not an assessment of actual road-salt exposure or water-quality contamination.**
+## What I Did
 
-Mapped roads have not been classified by winter maintenance practices, salt application, seasonal operation, or winter closures.
+- Prepared seven GeoJSON datasets representing the Adirondack Park boundary, mapped roads, freshwater features, proximity classifications, and road–waterway intersections.
+- Developed an interactive Leaflet map with OpenStreetMap basemap tiles, independent overlay controls, custom symbology, interactive feature popups, and a metric scale bar.
+- Incorporated the results of PostGIS proximity analyses to distinguish complete freshwater inventories from features or segments occurring within 100 meters of selected roads.
+- Added summary statistics describing river and stream proximity, approximate waterbody shoreline proximity, and mapped road–waterway geometric intersections.
+- Developed a responsive webpage with a collapsible mobile-friendly legend, project documentation, methodology, data sources, and scientific limitations.
 
 ## Interactive Web Map
 
 **[View the Adirondack Road–Freshwater Proximity Inventory](https://parkerjleclair.github.io/gist604b-webgis-leaflet-fa26/)**
 
-*Note: The link will become available after GitHub Pages has been enabled and deployment has succeeded.*
+The application allows users to:
 
-The interactive map allows users to:
-
-- View the official Adirondack Park boundary (Blue Line).
+- View the official Adirondack Park boundary, commonly called the Blue Line.
 - Explore mapped lakes, ponds, reservoirs, rivers, and streams.
 - Identify waterbodies with at least part of their mapped geometry within 100 meters of selected roads.
 - Identify river and stream portions within 100 meters of selected roads.
 - Explore mapped geometric intersections between roads and waterways.
-- Toggle individual layers on and off.
-- View feature names, classifications, areas, lengths, and other attributes through interactive popups.
+- Toggle individual map layers on and off.
+- View feature names, classifications, areas, lengths, and other attributes in interactive popups.
 - Navigate using standard Leaflet zoom controls and a metric scale bar.
+- Expand or minimize the map legend, including on mobile devices.
+- Review the spatial analysis results in a three-card statistics summary.
 
 ### Map Symbology
 
-| Feature | Color |
+| Feature | Symbol |
 |---|---|
-| Adirondack Park boundary | Navy |
+| Adirondack Park boundary | Navy line |
 | Complete mapped waterbody inventory | Blue polygons |
 | Waterbodies within 100 m of selected roads | Amber polygons |
 | Complete mapped river and stream network | Blue lines |
@@ -47,7 +63,9 @@ The interactive map allows users to:
 | Selected mapped roads | Gray lines |
 | Mapped road–waterway intersections | Red markers |
 
-The blue freshwater datasets provide the complete mapped networks. Amber and orange overlays identify features or portions meeting the proximity criterion.
+The blue freshwater layers represent the complete mapped inventories. Amber and orange overlays identify features or portions meeting the 100-meter proximity criterion.
+
+The legend can be expanded or collapsed to improve usability on smaller screens.
 
 ## Research Questions
 
@@ -58,8 +76,6 @@ The blue freshwater datasets provide the complete mapped networks. Amber and ora
 5. Where do mapped road and waterway geometries intersect?
 
 ## Key Findings
-
-Spatial analysis identified the following results:
 
 | Metric | Result |
 |---|---:|
@@ -73,13 +89,15 @@ Spatial analysis identified the following results:
 | Waterbody boundary length within 100 m of selected roads | 1,215.21 km |
 | **Percentage of mapped waterbody boundary length within 100 m** | **15.65%** |
 | Selected mapped road features | 14,102 |
-| Mapped road–waterway geometric intersections | 1,344 |
+| **Mapped road–waterway geometric intersections** | **1,344** |
 
 Approximately **13.73% of mapped river and stream length** and **15.65% of mapped waterbody boundary length** occur within 100 meters of the selected road network.
 
-Additionally, 963 of 3,472 mapped waterbody polygons (27.7%) have at least some portion within 100 meters of a selected road.
+Additionally, **963 of 3,472 mapped waterbody polygons (27.7%)** have at least some portion within 100 meters of a selected road.
 
-These measurements describe spatial proximity only. They do not establish that nearby roads receive salt, that salt reaches adjacent freshwater features, or that chloride concentrations are elevated.
+The analysis also identified **1,344 geometric intersection points** between mapped road and waterway centerlines. These have not been verified as distinct physical crossings, bridges, culverts, or runoff entry locations.
+
+These results describe spatial relationships only. They do not establish that nearby roads receive salt, that salt reaches adjacent freshwater features, or that chloride concentrations are elevated.
 
 Waterbody boundary measurements are approximate shoreline indicators and may include island perimeters and artificial edges introduced by clipping polygons to the park boundary.
 
@@ -99,7 +117,7 @@ Road and freshwater geometries were clipped to Adirondack Park and projected to 
 
 ### 3. Road Selection
 
-The analysis included the following OpenStreetMap road classifications:
+The analysis included seven OpenStreetMap road classifications:
 
 - `motorway`
 - `trunk`
@@ -111,17 +129,17 @@ The analysis included the following OpenStreetMap road classifications:
 
 Other road classifications were excluded.
 
-**The selected road network was not filtered according to road-salt application, seasonal access, winter maintenance practices, or treatment status.**
+**The selected road network was not filtered according to salt application, seasonal access, winter maintenance practices, or treatment status.**
 
 ### 4. Spatial Proximity Analysis
 
 A 100-meter proximity threshold was applied to the selected road network.
 
-For rivers and streams, the analysis calculated the portions of mapped line geometries falling within the proximity zones.
+For rivers and streams, the analysis calculated the portions of mapped line geometries occurring within road proximity zones.
 
-For lakes, ponds, and reservoirs, waterbody polygons were identified when any portion of the polygon occurred within 100 meters of a selected road. Entire qualifying waterbody polygons are displayed on the map.
+For lakes, ponds, and reservoirs, waterbody polygons were identified when any portion of the polygon occurred within 100 meters of a selected road. The complete qualifying polygon is displayed in the interactive map for geographic context.
 
-Waterbody boundary lengths were also measured to estimate the proportion of mapped shoreline within the 100-meter proximity zones.
+Waterbody boundary lengths were also measured to estimate the proportion of mapped shoreline located within the 100-meter proximity zones.
 
 Overlapping road buffers were dissolved during length calculations to avoid double-counting overlapping proximity zones.
 
@@ -129,21 +147,73 @@ Overlapping road buffers were dissolved during length calculations to avoid doub
 
 Mapped road and waterway centerlines were spatially intersected to generate point locations.
 
-These points represent geometric intersections only and have not been independently verified as bridges, culverts, or road-runoff entry locations.
+The resulting 1,344 points represent geometric intersections only. They have not been independently verified as bridges, culverts, unique physical crossings, or road-runoff entry points.
 
 ### 6. GeoJSON Preparation
 
-Spatial datasets were exported from PostGIS to GeoJSON in WGS84 (EPSG:4326).
+Spatial datasets were exported from PostGIS to GeoJSON using WGS84 (EPSG:4326).
 
-Selected geometries were simplified for improved browser performance. The proximity statistics were calculated using the projected analysis geometries rather than the simplified web-display geometries.
+Selected geometries were simplified for improved browser performance. Proximity statistics were calculated using the projected analysis geometries rather than the simplified geometries used for web display.
 
 ### 7. WebGIS Development
 
-The application was created using Leaflet and vanilla JavaScript.
+The interactive application was created using Leaflet and vanilla JavaScript.
 
-GeoJSON datasets are loaded dynamically, organized into overlay groups, and styled according to geometry type and spatial proximity classification.
+GeoJSON datasets are loaded dynamically, organized into independent overlay groups, and styled according to geometry type and proximity classification.
 
-Feature attributes are displayed through interactive popups.
+Feature attributes are displayed in interactive popups.
+
+The page includes responsive layouts, a collapsible map legend, and summary statistics describing the results of the spatial analysis.
+
+## How to View / Run
+
+### View the Published WebGIS
+
+The application is publicly available through GitHub Pages:
+
+**[Open the Interactive Web Map](https://parkerjleclair.github.io/gist604b-webgis-leaflet-fa26/)**
+
+No software installation is needed to explore the published map.
+
+### Run the Project Locally
+
+The WebGIS is a client-side application and does not require a running PostGIS database to display the prepared GeoJSON datasets.
+
+**Requirements:**
+
+- Git
+- Node.js and npm
+- A modern web browser
+- Visual Studio Code or another code editor
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/parkerjleclair/gist604b-webgis-leaflet-fa26.git
+cd gist604b-webgis-leaflet-fa26
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Start the development server**
+
+```bash
+npm start
+```
+
+**4. Open the application**
+
+Visit:
+
+http://localhost:8080
+
+The development server must remain running while previewing the application locally.
+
+The GitHub Pages version does not require a local development server.
 
 ## Repository Structure
 
@@ -168,6 +238,17 @@ Feature attributes are displayed through interactive popups.
 └── README.md
 ```
 
+### Key Files and Directories
+
+- **`data/`** – Seven GeoJSON datasets used in the interactive map.
+- **`css/style.css`** – Page styling, map legend, responsive layouts, and statistics cards.
+- **`js/map.js`** – Leaflet initialization, map panes, data loading, overlay controls, symbology, popups, and interactive legend.
+- **`index.html`** – Website structure, map container, project summaries, methodology, and limitations.
+- **`package.json`** – Node.js project configuration and development server commands.
+- **`package-lock.json`** – Locked dependency versions.
+- **`.gitignore`** – Files excluded from version control.
+- **`README.md`** – Project description, methodology, results, documentation, and setup instructions.
+
 ### GeoJSON Datasets
 
 | Dataset | Geometry | Features |
@@ -181,51 +262,6 @@ Feature attributes are displayed through interactive popups.
 | `adirondack_waterways_near_roads.geojson` | LineString / MultiLineString | 2,116 |
 
 All datasets use WGS84 (EPSG:4326).
-
-## Running the Project Locally
-
-The WebGIS is a client-side application and does not require a running PostGIS database to display the prepared GeoJSON datasets.
-
-### Requirements
-
-- Git
-- Node.js and npm
-- A modern web browser
-- Visual Studio Code or another code editor
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/parkerjleclair/gist604b-webgis-leaflet-fa26.git
-```
-
-Navigate into the repository:
-
-```bash
-cd gist604b-webgis-leaflet-fa26
-```
-
-### 2. Install Dependencies
-
-```bash
-npm install
-```
-
-### 3. Start the Development Server
-
-```bash
-npm start
-```
-
-### 4. Open the Application
-
-Visit:
-
-http://localhost:8080
-
-The development server must remain running while previewing the application locally.
-
-The publicly hosted GitHub Pages version does not require a local server.
 
 ## Data Sources and Attribution
 
@@ -249,7 +285,7 @@ Official Adirondack Park boundary (Blue Line).
 
 https://apa.ny.gov/
 
-## Limitations
+## Data Limitations
 
 This project is a preliminary exploratory geographic inventory.
 
@@ -269,6 +305,19 @@ This project is a preliminary exploratory geographic inventory.
 
 **Intended use:** The results are suitable for preliminary geographic screening, data exploration, and identifying locations for future investigation. They are not appropriate for regulatory decisions or conclusions about actual contamination.
 
+## Skills Demonstrated
+
+- Building interactive web maps with Leaflet
+- Writing JavaScript to load and visualize GeoJSON
+- Developing custom layer controls, symbology, and popups
+- Designing responsive webpages using HTML and CSS
+- Creating mobile-friendly interactive map controls
+- Preparing geographic data for web mapping
+- Working with coordinate reference systems and GeoJSON
+- Integrating PostgreSQL/PostGIS spatial analysis outputs into WebGIS applications
+- Communicating spatial statistics and methodological limitations
+- Publishing and maintaining a public website using GitHub Pages
+
 ## Future Development
 
 Potential improvements include:
@@ -284,10 +333,10 @@ Potential improvements include:
 
 This WebGIS builds on the spatial analysis completed for GIST 604B Assignment 5:
 
-[OpenStreetMap & PostGIS Spatial Analysis](https://github.com/parkerjleclair/gist604b-osm-postgis-fa26)
+**[OpenStreetMap and PostGIS Spatial Analysis](https://github.com/parkerjleclair/gist604b-osm-postgis-fa26)**
 
-That repository contains the original spatial SQL analyses and Jupyter notebooks used to investigate mapped freshwater proximity to roads.
+That repository contains the spatial SQL analyses and Jupyter notebooks used to investigate mapped freshwater proximity to roads in Adirondack Park.
 
 ---
 
-**Project purpose:** Support preliminary geographic exploration of potential road–freshwater interactions in Adirondack Park while clearly distinguishing mapped proximity from verified environmental exposure.
+**Project purpose:** Support preliminary geographic exploration of potential road–freshwater interactions within Adirondack Park while clearly distinguishing geographic proximity from verified environmental exposure.
