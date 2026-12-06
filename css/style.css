@@ -179,3 +179,84 @@ body {
     padding: 16px;
   }
 }
+
+/* Map legend */
+
+.map-legend {
+  background: white;
+  padding: 12px 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  line-height: 1.8;
+  color: #263746;
+}
+
+.map-legend strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.map-legend div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.legend-line.boundary {
+  border-color: #163a5f;
+}
+
+.legend-line.roads {
+  border-color: #757575;
+}
+
+.legend-line.waterways {
+  border-color: #e87722;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 12px;
+  border: 1px solid;
+}
+
+.legend-swatch.waterbodies {
+  background: #5aa9d6;
+  border-color: #267eac;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin: 0 7px;
+}
+
+.legend-dot.crossings {
+  background: #cc3333;
+  border: 1px solid #8b1e1e;
+}
+
+.map-legend hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 8px 0;
+}
+
+.map-legend small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #555;
+}
