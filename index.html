@@ -1,27 +1,248 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- TODO: Add a page title -->
+  <meta
+    name="description"
+    content="A preliminary WebGIS inventory of freshwater features in proximity to roads within Adirondack Park, New York."
+  >
 
-  <!-- TODO: Add Leaflet CSS -->
-  
-  <!-- TODO: Add Leaflet JavaScript -->
-  
-  <!-- TODO: Add your custom stylesheet -->
+  <title>Adirondack Road–Freshwater Proximity Inventory</title>
 
-  <!-- TODO: Add your JavaScript file -->
-  
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Leaflet JavaScript -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    defer
+  ></script>
+
+  <!-- Custom JavaScript -->
+  <script src="js/map.js" defer></script>
 </head>
+
 <body>
 
-  <!-- TODO: Add a header for your page -->
+  <!-- Website header -->
+  <header class="site-header">
+    <div class="header-content">
 
-  <!-- TODO: Map container (Leaflet targets this div by ID) -->
-    
-  <!-- TODO: Add a footer for your page -->
-  
+      <p class="eyebrow">
+        University of Arizona | GIST 604B
+      </p>
+
+      <h1>Adirondack Road–Freshwater Proximity Inventory</h1>
+
+      <p class="subtitle">
+        Preliminary mapping of freshwater features near roads
+        to support future investigation of potential road-salt impacts.
+      </p>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Interactive Leaflet map -->
+    <section
+      class="map-section"
+      aria-label="Interactive map of Adirondack Park"
+    >
+
+      <div id="map"></div>
+
+    </section>
+
+    <!-- Project information -->
+    <section class="information-section">
+
+      <h2>About This Project</h2>
+
+      <p>
+        This WebGIS presents a preliminary spatial inventory of
+        mapped freshwater features located near roads within
+        Adirondack Park, New York.
+      </p>
+
+      <p>
+        The inventory includes mapped lakes, ponds, rivers,
+        streams, and road–waterway intersections derived from
+        OpenStreetMap data.
+      </p>
+
+      <p>
+        The analysis identifies river and stream segments
+        within 100 meters of selected roads, as well as
+        waterbody polygons with at least some portion
+        within the same distance.
+      </p>
+
+      <p>
+        The purpose is to identify locations where additional
+        investigation of potential road-salt impacts may
+        be warranted.
+      </p>
+
+      <!-- Important disclaimer -->
+      <aside class="disclaimer" aria-label="Important project limitations">
+
+        <h3>Preliminary Inventory — Important Limitations</h3>
+
+        <p>
+          <strong>
+            Mapped features and proximity relationships have
+            not been independently field-verified.
+          </strong>
+        </p>
+
+        <p>
+          Roads have not been classified by winter maintenance
+          practices. The analysis does not distinguish between
+          salted, unsalted, seasonally maintained, or
+          winter-closed roads.
+        </p>
+
+        <p>
+          Geographic proximity does not establish road-salt
+          application, runoff delivery, elevated chloride
+          concentrations, or environmental contamination.
+        </p>
+
+      </aside>
+
+      <!-- Methodology -->
+      <h2>Methodology</h2>
+
+      <p>
+        Road and freshwater features were extracted from
+        OpenStreetMap and clipped to the official Adirondack
+        Park boundary using PostgreSQL and PostGIS.
+      </p>
+
+      <p>
+        Selected road classifications include motorway,
+        trunk, primary, secondary, tertiary, residential,
+        and unclassified roads.
+      </p>
+
+      <p>
+        The spatial analysis used a 100-meter proximity
+        threshold measured from mapped road geometries.
+        River and stream lines were intersected with road
+        proximity zones to identify nearby portions.
+      </p>
+
+      <p>
+        For lakes and ponds, waterbody polygons were selected
+        when any part of the mapped polygon occurred within
+        100 meters of a selected road. The entire polygon is
+        displayed for geographic context.
+      </p>
+
+      <p>
+        Road–waterway intersection points represent geometric
+        intersections of mapped road and waterway centerlines.
+        They have not been verified as bridges, culverts,
+        or locations where road runoff enters a waterway.
+      </p>
+
+      <!-- Limitations -->
+      <h2>Data Limitations</h2>
+
+      <p>
+        OpenStreetMap is a community-maintained geographic
+        dataset. Feature completeness, classification, and
+        positional accuracy can vary throughout the study area.
+      </p>
+
+      <p>
+        The road network was not filtered using verified
+        winter maintenance records, salt application rates,
+        seasonal road restrictions, or local highway
+        department treatment practices.
+      </p>
+
+      <p>
+        The 100-meter threshold is an exploratory screening
+        distance, not an established environmental exposure
+        boundary. Actual salt transport depends on topography,
+        drainage infrastructure, surface runoff, groundwater
+        movement, and other environmental conditions.
+      </p>
+
+      <p>
+        No field measurements of chloride concentrations,
+        water-quality sampling, or hydrologic transport
+        modeling were conducted.
+      </p>
+
+      <!-- Data sources -->
+      <h2>Data Sources</h2>
+
+      <p>
+        <strong>Roads and freshwater features:</strong>
+        OpenStreetMap contributors, downloaded through
+        <a
+          href="https://download.geofabrik.de/north-america/us/new-york.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Geofabrik</a>.
+        OpenStreetMap data is available under the Open
+        Database License (ODbL).
+      </p>
+
+      <p>
+        <strong>Adirondack Park boundary:</strong>
+        <a
+          href="https://apa.ny.gov/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >New York State Adirondack Park Agency</a>.
+      </p>
+
+      <h2>Intended Use</h2>
+
+      <p>
+        This map is intended for preliminary geographic
+        exploration, data verification, and identifying
+        locations that may benefit from future research
+        or water-quality monitoring.
+      </p>
+
+      <p>
+        It should not be used to determine contamination
+        status, verify road treatment practices, or support
+        regulatory conclusions.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- Website footer -->
+  <footer class="site-footer">
+
+    <p>
+      University of Arizona | GIST 604B | Fall 2026
+    </p>
+
+    <p>
+      Preliminary educational GIS inventory.
+      Not a verified assessment of road-salt contamination.
+    </p>
+
+  </footer>
+
 </body>
 </html>
