@@ -328,3 +328,106 @@ body {
     font-size: 11px;
   }
 }
+
+/* Freshwater proximity statistics */
+
+.statistics-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 36px 32px 12px;
+}
+
+.statistics-section h2 {
+  color: #163A5F;
+  font-size: 1.45rem;
+  margin: 0 0 8px;
+}
+
+.statistics-intro {
+  color: #556675;
+  font-size: 0.95rem;
+  margin: 0 0 22px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #dce4eb;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(20, 45, 70, 0.05);
+}
+
+.stat-card h3 {
+  color: #263746;
+  font-size: 1.05rem;
+  margin: 0 0 12px;
+}
+
+.stat-value {
+  color: #163A5F;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.stat-progress {
+  height: 12px;
+  background: #e7edf2;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.stat-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.river-fill {
+  background: #E87722;
+  width: 13.73%;
+}
+
+.shoreline-fill {
+  background: #D5A03F;
+  width: 15.65%;
+}
+
+.stat-description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #455563;
+}
+
+.statistics-disclaimer {
+  margin: 18px 0 0;
+  color: #647382;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .statistics-section {
+    padding: 26px 18px 10px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
+  }
+
+  .stat-value {
+    font-size: 2rem;
+  }
+}
