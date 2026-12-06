@@ -59,87 +59,124 @@
       class="map-section"
       aria-label="Interactive map of Adirondack Park"
     >
-
       <div id="map"></div>
+    </section>
+
+    <!-- Freshwater proximity statistics -->
+    <section
+      class="statistics-section"
+      aria-labelledby="statistics-title"
+    >
+
+      <h2 id="statistics-title">
+        Freshwater Proximity Summary
+      </h2>
+
+      <p class="statistics-intro">
+        Preliminary spatial statistics describing mapped freshwater
+        features and their proximity to selected roads within
+        Adirondack Park.
+      </p>
+
+      <div class="statistics-grid">
+
+        <!-- Statistic 1: Rivers and streams -->
+        <article class="stat-card">
+
+          <h3>Rivers and Streams</h3>
+
+          <div class="stat-value">13.73%</div>
+
+          <div
+            class="stat-progress"
+            role="progressbar"
+            aria-label="River and stream length within 100 meters of roads"
+            aria-valuenow="13.73"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="stat-progress-fill river-fill"></div>
+          </div>
+
+          <p class="stat-description">
+            <strong>1,009.59 km</strong> of
+            <strong>7,354.73 km</strong> of mapped river
+            and stream length falls within 100 meters of
+            selected roads.
+          </p>
+
+        </article>
+
+        <!-- Statistic 2: Waterbody shorelines -->
+        <article class="stat-card">
+
+          <h3>Waterbody Shorelines</h3>
+
+          <div class="stat-value">15.65%</div>
+
+          <div
+            class="stat-progress"
+            role="progressbar"
+            aria-label="Waterbody boundary length within 100 meters of roads"
+            aria-valuenow="15.65"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="stat-progress-fill shoreline-fill"></div>
+          </div>
+
+          <p class="stat-description">
+            <strong>1,215.21 km</strong> of
+            <strong>7,762.95 km</strong> of mapped
+            waterbody boundary length falls within
+            100 meters of selected roads.
+          </p>
+
+        </article>
+
+        <!-- Statistic 3: Mapped road–waterway intersections -->
+        <article class="stat-card">
+
+          <h3>Road–Waterway Intersections</h3>
+
+          <div class="stat-value">1,344</div>
+
+          <div class="stat-icon">
+            <span aria-hidden="true">●</span>
+            Mapped geometric intersections
+          </div>
+
+          <p class="stat-description">
+            <strong>1,344 intersection points</strong>
+            were identified between selected mapped roads
+            and river or stream centerlines within
+            Adirondack Park.
+          </p>
+
+          <p class="stat-caution">
+            These locations have not been independently
+            verified as bridges, culverts, or runoff
+            entry points. Multiple mapped intersections
+            may represent the same physical crossing.
+          </p>
+
+        </article>
+
+      </div>
+
+      <p class="statistics-disclaimer">
+        These results describe mapped geographic relationships,
+        not verified road-salt exposure or contamination.
+        Roads have not been classified by winter maintenance,
+        salt application, or seasonal operation status.
+        Waterbody boundary measurements may include island
+        perimeters and artificial edges introduced by clipping
+        to the park boundary.
+      </p>
 
     </section>
 
     <!-- Project information -->
-
-<!-- Freshwater proximity statistics -->
-<section class="statistics-section" aria-labelledby="statistics-title">
-
-  <h2 id="statistics-title">Freshwater Proximity Summary</h2>
-
-  <p class="statistics-intro">
-    Percentage of mapped freshwater feature length located within
-    100 meters of selected roads in Adirondack Park.
-  </p>
-
-  <div class="statistics-grid">
-
-    <!-- Rivers and streams -->
-    <article class="stat-card">
-      <h3>Rivers and Streams</h3>
-
-      <div class="stat-value">13.73%</div>
-
-      <div
-        class="stat-progress"
-        role="progressbar"
-        aria-label="River and stream length within 100 meters of roads"
-        aria-valuenow="13.73"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div class="stat-progress-fill river-fill"></div>
-      </div>
-
-      <p class="stat-description">
-        <strong>1,009.59 km</strong> of
-        <strong>7,354.73 km</strong> of mapped river
-        and stream length falls within 100 meters of
-        selected roads.
-      </p>
-    </article>
-
-    <!-- Lake and pond shorelines -->
-    <article class="stat-card">
-      <h3>Waterbody Shorelines</h3>
-
-      <div class="stat-value">15.65%</div>
-
-      <div
-        class="stat-progress"
-        role="progressbar"
-        aria-label="Waterbody boundary length within 100 meters of roads"
-        aria-valuenow="15.65"
-        aria-valuemin="0"
-        aria-valuemax="100"
-      >
-        <div class="stat-progress-fill shoreline-fill"></div>
-      </div>
-
-      <p class="stat-description">
-        <strong>1,215.21 km</strong> of
-        <strong>7,762.95 km</strong> of mapped
-        waterbody boundary length falls within
-        100 meters of selected roads.
-      </p>
-    </article>
-
-  </div>
-
-  <p class="statistics-disclaimer">
-    These figures describe geographic proximity, not verified
-    road-salt exposure or contamination. Roads have not been
-    classified by winter maintenance or salt application status.
-    Mapped waterbody boundaries may include islands and artificial
-    edges introduced by clipping to the park boundary.
-  </p>
-
-</section>
-
     <section class="information-section">
 
       <h2>About This Project</h2>
@@ -151,9 +188,9 @@
       </p>
 
       <p>
-        The inventory includes mapped lakes, ponds, rivers,
-        streams, and road–waterway intersections derived from
-        OpenStreetMap data.
+        The inventory includes mapped lakes, ponds, reservoirs,
+        rivers, streams, and road–waterway intersections
+        derived from OpenStreetMap data.
       </p>
 
       <p>
@@ -170,9 +207,14 @@
       </p>
 
       <!-- Important disclaimer -->
-      <aside class="disclaimer" aria-label="Important project limitations">
+      <aside
+        class="disclaimer"
+        aria-label="Important project limitations"
+      >
 
-        <h3>Preliminary Inventory — Important Limitations</h3>
+        <h3>
+          Preliminary Inventory — Important Limitations
+        </h3>
 
         <p>
           <strong>
@@ -219,10 +261,16 @@
       </p>
 
       <p>
-        For lakes and ponds, waterbody polygons were selected
-        when any part of the mapped polygon occurred within
-        100 meters of a selected road. The entire polygon is
-        displayed for geographic context.
+        For lakes, ponds, and reservoirs, waterbody polygons
+        were selected when any part of the mapped polygon
+        occurred within 100 meters of a selected road.
+        The entire polygon is displayed for geographic context.
+      </p>
+
+      <p>
+        Waterbody boundary lengths were also measured to
+        estimate the proportion of mapped shoreline located
+        within 100 meters of selected roads.
       </p>
 
       <p>
@@ -230,6 +278,8 @@
         intersections of mapped road and waterway centerlines.
         They have not been verified as bridges, culverts,
         or locations where road runoff enters a waterway.
+        Multiple points may correspond to the same physical
+        crossing.
       </p>
 
       <!-- Limitations -->
@@ -254,6 +304,14 @@
         boundary. Actual salt transport depends on topography,
         drainage infrastructure, surface runoff, groundwater
         movement, and other environmental conditions.
+      </p>
+
+      <p>
+        The waterbody shoreline analysis measures mapped
+        polygon boundaries, which may include island shorelines
+        and artificial edges introduced by clipping.
+        These results are approximate and do not constitute
+        an authoritative shoreline inventory.
       </p>
 
       <p>
@@ -286,6 +344,7 @@
         >New York State Adirondack Park Agency</a>.
       </p>
 
+      <!-- Intended use -->
       <h2>Intended Use</h2>
 
       <p>
